@@ -1,8 +1,12 @@
-const SEOUL_LATITUDE = 37.5665;
-const SEOUL_LONGITUDE = 126.9780;
-const API_URL = `https://api.open-meteo.com/v1/forecast?latitude=${SEOUL_LATITUDE}&longitude=${SEOUL_LONGITUDE}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,rain,showers,snowfall,weather_code,cloud_cover,pressure_msl,surface_pressure,wind_speed_10m,wind_direction_10m,wind_gusts_10m&timezone=Asia%2FSeoul`;
+const regions = {
+    seoul: { name: '서울', lat: 37.5665, lon: 126.9780 },
+    busan: { name: '부산', lat: 35.1796, lon: 129.0756 },
+    gyeonggi: { name: '경기', lat: 37.4138, lon: 127.5183 },
+    daegu: { name: '대구', lat: 35.8714, lon: 128.6014 }
+};
 
-// Weather code to Korean description mapping
+let currentRegion = 'seoul';
+
 const weatherCodes = {
     0: '맑음',
     1: '대체로 맑음',
@@ -32,8 +36,16 @@ const weatherCodes = {
 
 const weatherInfoElement = document.getElementById('weather-info');
 const errorMessageElement = document.getElementById('error-message');
+const locationNameElement = document.getElementById('location-name');
+const regionSelectElement = document.getElementById('region-select');
 
 async function fetchWeather() {
+    const region = regions[currentRegion];
+    const API_URL = `https://api.open-meteo.com/v1/forecast?latitude=${region.lat}&longitude=${region.lon}&current=temperature_2m,weather_code&timezone=Asia%2FSeoul`;
+
+    weatherInfoElement.innerHTML = '<div class="loader">로딩 중...</div>';
+    locationNameElement.textContent = region.name;
+
     try {
         const response = await fetch(API_URL);
         if (!response.ok) {
@@ -64,6 +76,11 @@ function showError() {
     weatherInfoElement.innerHTML = '';
     errorMessageElement.classList.remove('hidden');
 }
+
+regionSelectElement.addEventListener('change', (e) => {
+    currentRegion = e.target.value;
+    fetchWeather();
+});
 
 // Initial fetch
 document.addEventListener('DOMContentLoaded', fetchWeather);
