@@ -1,14 +1,25 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hello World</title>
-  <link href='/style.css' rel='stylesheet'>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>서울 날씨</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts: Preterit Sans or similar modern font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700&display=swap" rel="stylesheet">
 </head>
 <body>
-  <h1>Hello, world!</h1>
-  <button onclick="console.log('hello');">Press me</button>
-  <script defer type="text/javascript" src="/main.js"></script>
+    <div class="container">
+        <div class="weather-card">
+            <h1 class="location">서울</h1>
+            <div id="weather-info">
+                <div class="loader">로딩 중...</div>
+            </div>
+            <div id="error-message" class="hidden">날씨 정보를 불러오지 못했습니다.</div>
+        </div>
+    </div>
+    <script src="main.js" type="module"></script>
 </body>
 </html>
